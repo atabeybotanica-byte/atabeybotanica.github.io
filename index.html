@@ -1074,23 +1074,49 @@
   .contact-section { background: var(--light-sand); }
   .contact-section .section-inner { max-width: 640px; text-align: center; }
 
-  .form-card {
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .contact-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
     background: white;
     border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1.5rem;
-    text-align: left;
+    border-radius: 2px;
+    padding: 1.1rem 1.4rem;
+    text-decoration: none;
+    color: var(--earth);
+    transition: border-color 0.2s ease, background 0.2s ease;
   }
 
-  .alt-contact {
-    text-align: center;
-    margin-top: 1.5rem;
+  .contact-link:hover { border-color: var(--terracotta); background: var(--sand); }
+  .contact-link:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+
+  .contact-link-label {
     font-size: 0.85rem;
-    color: var(--muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta);
   }
 
-  .alt-contact a { color: var(--terracotta); text-decoration: none; }
-  .alt-contact a:hover { text-decoration: underline; }
+  .contact-link-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 480px) {
+    .contact-link { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+    .contact-link-value { text-align: left; }
+  }
 
   /* ── FOOTER ── */
   footer {
@@ -1182,8 +1208,6 @@
     .bundle-size { font-size: 1rem; }
     .bundle-price { font-size: 1rem; }
 
-    /* Contact section */
-    .form-card { padding: 1rem; }
   }
 
   @media (max-width: 380px) {
@@ -1637,23 +1661,20 @@
       Whether you are placing an order, exploring a partnership, or just want to say hello, I would love to hear from you.
     </p>
 
-    <div class="form-card">
-      <div id="hubspot-contact-form"></div>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:Hello@atabeybotanica.com?subject=Hello%20from%20the%20Atabey%20Botanica%20website">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">Hello@atabeybotanica.com</span>
+      </a>
+      <a class="contact-link" href="https://www.instagram.com/atabeybotanica/" target="_blank" rel="noopener">
+        <span class="contact-link-label">Instagram</span>
+        <span class="contact-link-value">@atabeybotanica</span>
+      </a>
+      <a class="contact-link" href="https://www.facebook.com/profile.php?id=61595979598339" target="_blank" rel="noopener">
+        <span class="contact-link-label">Facebook</span>
+        <span class="contact-link-value">Atabey Botanica</span>
+      </a>
     </div>
-
-    <script charset="utf-8" type="text/javascript" src="//js-na2.hsforms.net/forms/embed/v2.js"></script>
-    <script>
-      hbspt.forms.create({
-        portalId: "246545402",
-        formId: "650b640f-9cdb-48e8-93c9-a811e7eff741",
-        region: "na2",
-        target: "#hubspot-contact-form"
-      });
-    </script>
-
-    <p class="alt-contact">
-      Prefer email? Reach me directly at <a href="mailto:hello@atabeybotanica.com">hello@atabeybotanica.com</a>
-    </p>
   </div>
 </section>
 
@@ -1666,7 +1687,6 @@
     <a href="story.html">Our Story</a>
     <a href="ingredients.html">Ingredient Reference</a>
     <a href="https://tally.so/r/b58qz2">Feedback</a>
-    <a href="https://www.instagram.com/atabeybotanica/">Instagram</a>
   </div>
   <p class="footer-legal">
     Atabey Botanica products are cosmetic preparations and are not intended to diagnose, treat, cure, or prevent any disease or medical condition. Always consult your healthcare provider before introducing new skincare products during medical treatment.
